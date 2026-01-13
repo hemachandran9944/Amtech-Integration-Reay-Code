@@ -39,8 +39,6 @@
 	Variable	: Download_TRANS_Byr_gstinnumber		: String
 	Variable	: Download_TRANS_deliveryname			: String
 	Variable	: Download_TRANS_deliveryaddress		: String
-	Variable	: Download_TRANS_ewaybillno				: String
-	Variable	: Download_TRANS_ewaybillnodate			: String
 	Variable	: Download_TRANS_subvalue				: String		
 	Variable	: Download_TRANS_state					: String
 	Variable	: Download_TRANS_gstinnumber			: String
@@ -69,17 +67,38 @@
 	Variable	: Purchase_CCNAME						: String
 	Variable	: Purchase_CCAMOUNT                     : String
 
-	Variable	: Download_TRANS_invoicenumber 		: String
-	Variable	: Download_TRANS_additionalledger	: String
-	Variable	: Download_TRANS_Taxledger			: String
-	Variable	: Download_TRANS_Taxledgervalue		: String
-	
+	Variable	: Download_TRANS_invoicenumber 			: String
+	Variable	: Download_TRANS_additionalledger		: String
+	Variable	: Download_TRANS_parent					: String
+	Variable	: Download_TRANS_rateofpercentage		: String
+	Variable	: Download_TRANS_additionalledgervalue	: String
 	
 	Variable	: Download_TRANS_party_name				: String
 	Variable	: CheckSalesVoucherNo					: String
 	Variable	: Download_TRANS_STK_product			: String
 	Variable	: Download_TRANS_ledger					: String
 
+/*---------------------------------------- D.Hemachandran-----------------------------------------------------*/
+
+	Variable : Additionalledgerlist_AdditionalLedgername 	: String
+    Variable : Additionalledgerlist_DRCR                    : String
+    Variable : Additionalledgerlist_AdditionalAMOUNT        : String
+    
+    Variable : ALCostcentre_ALNAME  	: String	
+    Variable : ALCostcentre_ALAMOUNT    : String
+	
+				/*RoundOff Varaiables*/
+										
+	Variable : RoundOff_RoundoffNAME	: String	
+	Variable : RoundOff_CODE            : String  
+	Variable : RoundOff_parent          : String  
+	Variable : RoundOff_DRCR            : String  
+	Variable : RoundOff_RoundoffAMOUNT  : String  
+	
+/*---------------------------------------------------------------------------------------------*/
+
+
+     
 	Variable	: ProgressCount							: Number
 	Variable	: TotalPurchase							: Number	: 1
 
@@ -111,7 +130,7 @@
 	120		: Set	: Download_TRANS_createduser   	: $$LocaleString:$createduser   
 	130		: Set	: Download_TRANS_requesttype	: $$LocaleString:$requesttype	
 	
-	135		:  If	: ##Download_TRANS_tallycode=$TallyCompanyCode:Company:##SVCurrentCompany
+	135		:  If	: ##Download_TRANS_tallycode="777888"
 	
 	136		: SET	: GCRNumberOfPurchase	: $$NumItems:purchaselist
 
@@ -129,11 +148,11 @@
 	150		: Set	: Download_TRANS_invoicenumber 		: $$LocaleString:$invoicenumber 	
 	160		: Set	: Download_TRANS_invoicedate		: $invoicedate
 	170		: Set	: Download_TRANS_customername		: $$LocaleString:$customername
-	171		: Set	: Download_TRANS_VchType			: $$LocaleString:$VchType;PurchValueVCHType:Company:##SVCurrentCompany	    		
+	171		: Set	: Download_TRANS_VchType			: $$LocaleString:$VchType;VIMTRANSValuePurchVCHType:Company:##SVCurrentCompany
 	172		: Set	: Download_TRANS_party_name			: $$LocaleString:$Name:Ledger:$customername
 	180		: Set	: Download_TRANS_invoicemode		: $$LocaleString:$invoicemode				
 	190		: Set	: Download_TRANS_reference			: $$LocaleString:$reference					
-	200		: Set	: Download_TRANS_salesledger		: $$LocaleString:$salesledger;SalesValueLedger:Company:##SVCurrentCompany
+	200		: Set	: Download_TRANS_salesledger		: $$LocaleString:$salesledger;VIMTRANSValuePurchLedger:Company:##SVCurrentCompany
 	210		: Set	: Download_TRANS_deliverynoteno		: $$LocaleString:$deliverynoteno			
 	220		: Set	: Download_TRANS_deliverynotedate	: $$LocaleString:$deliverynotedate	
 	230		: Set	: Download_TRANS_dispatchdocno		: $$LocaleString:$dispatchdocno				
@@ -155,9 +174,7 @@
 	390		: Set	: Download_TRANS_Byr_gstinnumber	: $$LocaleString:$buyergstinnumber	
 	392		: Set	: Download_TRANS_subvalue			: $$LocaleString:$subvalue			
 	400		: Set	: Download_TRANS_deliveryname		: $$LocaleString:$deliveryname				
-	410		: Set	: Download_TRANS_deliveryaddress	: $$LocaleString:$deliveryaddress	
-	412		: Set	: Download_TRANS_ewaybillno			: $$LocaleString:$ewaybillno
-	413		: Set	: Download_TRANS_ewaybillnodate		: $$LocaleString:$ewaybillnodate
+	410		: Set	: Download_TRANS_deliveryaddress	: $$LocaleString:$deliveryaddress			
 	420		: Set	: Download_TRANS_state				: $$LocaleString:$consigneestate						
 	430		: Set	: Download_TRANS_gstinnumber		: $$LocaleString:$consigneegstinnumber				
 	435		: Set	: Download_TRANS_invoicevalue		: $$LocaleString:$invoicevalue			
@@ -216,28 +233,19 @@
 	445II	: Set Value	: ISOPTIONAL				: $$LocaleString:"No"
 	
 	
-	441J	: INSERT COLLECTION OBJECT			: LEDGER ENTRIES
-	
-	441K	: SET VALUE	: LedgerName			: ##Download_TRANS_customername
-	441L	: SET VALUE	: IsDeemedPositive		: No
-	441LL	: Set Value	: ISLASTDEEMEDPOSITIVE	: No
-	441LLL	: Set Value	: Party Name 			: Yes	
-	441M	: SET VALUE	: Amount				: $$AsAmount:##Download_TRANS_invoicevalue
-	
+	441J	: INSERT COLLECTION OBJECT				: LEDGER ENTRIES
+	441K	: SET VALUE		: LedgerName			: ##Download_TRANS_customername
+	441L	: SET VALUE		: IsDeemedPositive		: No
+	441LL	: Set Value		: ISLASTDEEMEDPOSITIVE	: No
+	441LLL	: Set Value		: Party Name 			: Yes	
+	441M	: SET VALUE		: Amount				: $$AsAmount:##Download_TRANS_invoicevalue
+	441MM	: Msg Box	: "441MM"	: ##Download_TRANS_invoicevalue
 	441N	: SET TARGET	: ..
 	
 
 
-	450		: Insert Collection Object:EWAYBILLDETAILS
-	451		: Set Value	: BILLDATE				: $$Localestring:$ewaybillnodate
-	452		: Set Value	: BILLNUMBER			: $$Localestring:$ewaybillno
-	453		: Set Target:..
-	500		: Walk Collection: vchproductlist_pur 
 	
-;	500d	: Call	: StockGroup
-;	500e	: call 	: StockUnit
-;	500g	: Call	: SalStockFunction
-;	500k	: Call	: SalLocationFunction
+	500		: Walk Collection: vchproductlist_pur 
 	
 	510		: Set	: Download_TRANS_invoicenumber 			: $$LocaleString:$invoicenumber 		
 	520		: Set	: Download_TRANS_product				: $$LocaleString:$product				
@@ -258,12 +266,10 @@
 	640		: Set	: Download_TRANS_taxamount				: $$LocaleString:$taxamount				
 	650		: Set	: Download_TRANS_taxableamount			: $$LocaleString:$taxableamount			
 	651		: Set	: Download_TRANS_productvalue			: $$LocaleString:$productvalue			
-	
-	
+
 	654		: If: (Not($$IsEmpty:##Download_TRANS_STK_product))
 	
 	657		: INSERT COLLECTION OBJECT				: INVENTORY ENTRIES
-	
 	658		: SET VALUE		: StockItemName			: ##Download_TRANS_product
 	659A	: SET VALUE		: IsDeemedPositive		: Yes
 	659AA	: SET VALUE		: ISLASTDEEMEDPOSITIVE	: Yes
@@ -277,9 +283,16 @@
 	668		: SET VALUE		: BilledQty			: ($$TgtObject:($$AsQty:##Download_TRANS_productqty)) * 1		
 	669		: SET VALUE		: Rate				: ($$TgtObject:($$AsRate:##Download_TRANS_productrate))
 	670		: SET VALUE		: Amount			: ($$TgtObject:($$AsAmount:##Download_TRANS_productvalue)) * -1
-	671		: SET TARGET	: ..
+	671A	: SET TARGET	: ..
 
 
+
+
+	/*---------------------------------D.Hemachandran----------------------------------------------------*/
+
+	
+	
+	
 	672		: INSERT COLLECTION OBJECT		: ACCOUNTING ALLOCATIONS
 	673		: SET VALUE		: LedgerName	: ##Download_TRANS_salesledger
 	674a	: SET VALUE		: Amount		: $$AsAmount:##Download_TRANS_productvalue * -1
@@ -296,13 +309,10 @@
 	674h	: End Walk	
 	675		: SET TARGET	: ...
 
-
+	
 	
 
-
-
-
-
+	
 
 	676		:  Else
 			
@@ -323,21 +333,18 @@
 	684  	: End If
 	
 	685		: End Walk 
-	
 	700		: Walk Collection: vchledgerlist_pur 
-	
-			Variable	: Download_TRANS_ledger				: String
-
 	710		: Set	: Download_TRANS_invoicenumber 			: $$LocaleString:$invoicenumber 		
 	720		: Set	: Download_TRANS_additionalledger		: $$LocaleString:$additionalledger		
-	721		: Set	: Download_TRANS_Taxledger				: $$LocaleString:$Taxledger		
-	730		: Set	: Download_TRANS_Taxledgervalue			: $$LocaleString:$Taxledgervalue	
-	731		: Set	: Download_TRANS_ledger					: $$LocaleString:$Name:Ledger:$additionalledger	
+	721		: Set	: Download_TRANS_ledger					: $$LocaleString:$Name:Ledger:$additionalledger		
+	730		: Set	: Download_TRANS_parent					: $$LocaleString:$parent				
+	740		: Set	: Download_TRANS_rateofpercentage		: $$LocaleString:$rateofpercentage		
+	745		: Set	: Download_TRANS_additionalledgervalue	: $$LocaleString:$additionalledgervalue	
 	
-	746		: If: (Not($$IsEmpty:##Download_TRANS_ledger)) AND (Not($$IsEmpty:##Download_TRANS_Taxledger))
+	746		: If: (Not($$IsEmpty:##Download_TRANS_ledger)) AND (Not($$IsEmpty:##Download_TRANS_additionalledger))
 
 	750A	: INSERT COLLECTION OBJECT				: LEDGERENTRIES
-	750B	: SET VALUE		: LedgerName			: ##Download_TRANS_Taxledger
+	750B	: SET VALUE		: LedgerName			: ##Download_TRANS_additionalledger
 	750C	: SET VALUE		: ISDEEMEDPOSITIVE		: Yes
 	750D	: SET VALUE		: LEDGERFROMITEM		: No
 	750E	: SET VALUE		: REMOVEZEROENTRIES		: No
@@ -345,7 +352,7 @@
 	750G	: SET VALUE		: ISLASTDEEMEDPOSITIVE	: Yes
 	750H	: SET VALUE		: ISCAPVATTAXALTERED	: No
 	750I	: SET VALUE		: ISCAPVATNOTCLAIMED	: No
-	750J	: SET VALUE		: Amount				: "-"+##Download_TRANS_Taxledgervalue
+	750J	: SET VALUE		: Amount				: $$AsAmount:##Download_TRANS_additionalledgervalue*-1
 	750K	: SET TARGET	: ..
 	
 	751		:  Else
@@ -365,45 +372,86 @@
 	758f	: Set : CommonVariableUpdatePur[$$LOOPINDEX].APIRESULT_Msg	: ##Download_TRANS_additionalledger+" Ledger Not Found"
 	
 	759 	: End If
+
+	760		: End Walk	
 	
-				/*---------------------------Hemachandran.D-----------------------------*/	
-				
-	
-			
-		800 : Walk Collection : additionalledger
+	/*------------------------------D.Hemachandran--------------------------------------*/
+
+
 		
-		810 : Set : additionalledger_Pur_AdditionalLedger : $$Localestring:$AdditionalLedger
-		820 : Set : additionalledger_Pur_AdditionalAMOUNT : $$Localestring:$AdditionalAMOUNT
-		830 : Set : additionalledger_Pur_DRCR           : $$Localestring:$DRCR  
 	
-		835 : Insert Collection Object : LEDGERENTRIES
-		839 : Set Value : LedgerName         : ##additionalledger_Pur_AdditionalLedger
-		840 : Set Value : IsDeemedPositive   : ##additionalledger_Pur_DRCR = "DR"
-		850 : Set Value : Amount             : $$AsAmount:##additionalledger_Pur_AdditionalAMOUNT * (if ##additionalledger_Pur_DRCR = "DR" then -1 else 1)
+	761		: Walk Collection	: Additionalledgerlist
+	
+	770		: Set : Additionalledgerlist_AdditionalLedgername	  : $$LocaleString:$AdditionalLedgername
+	780		: Set : Additionalledgerlist_DRCR                     : $$LocaleString:$DRCR                
+	790		: Set : Additionalledgerlist_AdditionalAMOUNT         : $$LocaleString:$AdditionalAMOUNT   
+	
+	800: Msg Box	: ##Additionalledgerlist_AdditionalAMOUNT	: ##Additionalledgerlist_AdditionalLedgername
+	
+	810		: Insert Collection Object								: LEDGERENTRIES
+	
+	820		: Set Value : LEDGERNAME								: $$LocaleString:##Additionalledgerlist_AdditionalLedgername
+	830		: Set Value : ISDEEMEDPOSITIVE							: Yes
+	835		: Set Value	: ISLASTDEEMEDPOSITIVE						: Yes
+	840		: Set Value : AMOUNT									: $$AsAmount:##Additionalledgerlist_AdditionalAMOUNT*-1
+	
+	
+
+	845		: Walk Collection	:  ALCostcentre
+	
+	851		: Set : ALCostcentre_ALNAME  		 : $$LocaleString:$ALNAME  		
+	852		: Set : ALCostcentre_ALAMOUNT        : $$LocaleString:$ALAMOUNT
+	
+	853		: Insert Collection Object			: COSTCENTREALLOCATIONS
+	
+	854		: Set Value	: NAME					: $$LocaleString:##ALCostcentre_ALNAME  
+	854a	: Log:##ALCostcentre_ALNAME +","+##ALCostcentre_ALAMOUNT
+	855		: Set Value	: AMOUNT                : $$AsAmount:##ALCostcentre_ALAMOUNT*-1
+	856		: Set Target:..
+	857		: End Walk /*ALCostcentre*/
+	
+
+	860		: Set Target:..
+	900		: End Walk  /*Additionalledgerlist*/
 
 
-		860 : Walk Collection : ALCostcentre
-		870 : Set : ALCostcentre_ALNAME   : $$Localestring:$ALNAME    
-		890 : Set : ALCostcentre_ALAMOUNT : $$Localestring:$ALAMOUNT 
+
+
+
+
+
+	910		: Walk Collection	: Roundoff
+	
+	920		: Set : RoundOff_RoundoffNAME	: $$LocaleString:$RoundoffNAME		
+	930		: Set : RoundOff_CODE           : $$LocaleString:$CODE           
+	940		: Set : RoundOff_parent         : $$LocaleString:$parent         
+	950		: Set : RoundOff_DRCR           : $$LocaleString:$DRCR           
+	960		: Set : RoundOff_RoundoffAMOUNT : $$LocaleString:$RoundoffAMOUNT 
+	
+	961		: Msg Box	: "961"		: ##RoundOff_RoundoffNAME + ##RoundOff_RoundoffAMOUNT	
+	
 		
-		900 : Insert Collection Object    : COSTCENTREALLOCATIONS
-		910 : Set value : Name            : ##ALCostcentre_ALNAME
-		920 : Set value : Amount          : $$AsAmount:##ALCostcentre_ALAMOUNT * (if ##additionalledger_Pur_DRCR = "DR" then -1 else 1)
+	970		: Insert Collection Object			: LEDGERENTRIES
+	
+	980		: Set Value : LEDGERNAME			: ##RoundOff_RoundoffNAME
+	990		: Set Value : ISDEEMEDPOSITIVE		: Yes
+	1000	: Set Value : ISLASTDEEMEDPOSITIVE	: Yes
+	1010	: Set Value : AMOUNT				: $$AsAmount:##RoundOff_RoundoffAMOUNT 
 		
-		930 : Set Target : ..
-		940 : End Walk
 	
-		950 : Set Target : ..
-		960 : End Walk
+	1020	: Set Target:..
+	1030	: End Walk /*Roundoff*/
+
 	
+
 	
 
 
-	1000		: End Walk	
 	
-	1001		: Set Value	: VOUCHERNUMBER				: $$TgtObject:##Download_TRANS_invoicenumber
+	
+	2000		: Set Value	: VOUCHERNUMBER				: $$TgtObject:##Download_TRANS_invoicenumber
 
-	1002		: Create TARGET
+	2010		: Create TARGET
 	
 	List Variable:CommonVariableUpdatePur
 		

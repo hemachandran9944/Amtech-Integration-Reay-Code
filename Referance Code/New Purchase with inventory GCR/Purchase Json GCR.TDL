@@ -2,9 +2,9 @@
 
 [Collection: Download_TRANS_URL_Purchase]
 	
-	Data Source  		: File JSON : @@PurchVCHDownloadURL
+	Data Source  		: File JSON :@@PurchVCHDownloadURL 
 		
-	RemoteRequest		: HTTP_POST_Download_TRANSPurchase ;: UTF8
+	RemoteRequest		: HTTP_POST_Download_TRANSPurchase 
 		
 [Collection: Download_TRANS_URL_Purchase2]
 	Source Collection	: Download_TRANS_URL_Purchase
@@ -12,8 +12,8 @@
 	Fetch 				: .*.			
 	Client Only			: Yes
 [Object: Download_TRANS_Response_pur]
-	
-	Collection			: message		: message 	
+		
+	Collection			: message		: message
 
 [Object: message]
 
@@ -30,44 +30,45 @@
 		
 [Object: purchaselist]
 
-	Storage				: invoicenumber 	: String
-	Storage				: invoicedate		: String
-	Storage				: narration			: String
-	Storage				: customername		: String
-	Storage				: vchtype			: String
-	Storage				: invoicemode		: String
-	Storage				: reference			: String
-	Storage				: salesledger		: String
-	Storage				: deliverynoteno	: String
-	Storage				: deliverynotedate	: String
-	Storage				: dispatchdocno		: String
-	Storage				: dipatchthrough	: String
-	Storage				: destination		: String
-	Storage				: lrrnumber			: String
-	Storage				: lrrdate			: String
-	Storage				: vehiclenumber		: String
-	Storage				: ordernumber		: String
-	Storage				: orderdate			: String
-	Storage				: modeofpayment		: String
-	Storage				: otherreference	: String
-	Storage				: termsofdelivery	: String
-	Storage				: buyername			: String
-	Storage				: buyeraddress		: String
-	Storage				: country			: String
-	Storage				: buyerstate		: String
-	Storage				: placeofsupply		: String
-	Storage				: buyergstinnumber	: String
-	Storage				: deliveryname		: String
-	Storage				: deliveryaddress	: String
-	Storage				: consigneestate	: String
+	Storage				: invoicenumber 		: String
+	Storage				: invoicedate			: String
+	Storage				: narration				: String
+	Storage				: customername			: String
+	Storage				: vchtype				: String
+	Storage				: invoicemode			: String
+	Storage				: reference				: String
+	Storage				: salesledger			: String
+	Storage				: deliverynoteno		: String
+	Storage				: deliverynotedate		: String
+	Storage				: dispatchdocno			: String
+	Storage				: dipatchthrough		: String
+	Storage				: destination			: String
+	Storage				: lrrnumber				: String
+	Storage				: lrrdate				: String
+	Storage				: vehiclenumber			: String
+	Storage				: ordernumber			: String
+	Storage				: orderdate				: String
+	Storage				: modeofpayment			: String
+	Storage				: otherreference		: String
+	Storage				: termsofdelivery		: String
+	Storage				: buyername				: String
+	Storage				: buyeraddress			: String
+	Storage				: country				: String
+	Storage				: buyerstate			: String
+	Storage				: placeofsupply			: String
+	Storage				: buyergstinnumber		: String
+	Storage				: deliveryname			: String
+	Storage				: deliveryaddress		: String
+	Storage				: consigneestate		: String
 	Storage				: consigneegstinnumber	: String
-	Storage				: invoicevalue		: String
-	Storage				: ewaybillno		: String
-	Storage				: ewaybillnodate	: String
+	Storage				: invoicevalue			: String
+	Storage				: ewaybillno			: String
+	Storage				: ewaybillnodate		: String
 	
 	Collection			: vchproductlist_pur	: vchproductlist_pur
 	Collection			: vchledgerlist_pur		: vchledgerlist_pur
-	
+	Collection			: Additionalledgerlist	: Additionalledgerlist
+	Collection			: Roundoff				: Roundoff
 		
 [Object: vchproductlist_pur]
 
@@ -102,25 +103,37 @@
 
 	Storage				: invoicenumber 		: String
 	Storage				: additionalledger		: String
-	Storage				: Taxledger				: String
-	Storage				: Taxledgervalue		: String
-	
-	Collection			: additionalledger		: additionalledger
+	Storage				: parent				: String
+	Storage				: rateofpercentage		: String
+	Storage				: additionalledgervalue	: String
 
-	;https://gemini.google.com/app/5df284f6ecfbb5ec
 
-[Object: additionalledger]
+[Object: Additionalledgerlist]
 	
-    Storage             : AdditionalLedger   : String
-    Storage             : AdditionalAMOUNT   : String
-    Storage             : DRCR               : String
-    
-    Collection          : ALCostcentre       : ALCostcentre
+	
+    Storage : AdditionalLedgername  : String
+    Storage : DRCR                  : String
+    Storage : AdditionalAMOUNT      : String
+	
+    Collection : ALCostcentre       : ALCostcentre
 
 [Object: ALCostcentre]
 	
-    Storage             : ALNAME             : String
-    Storage             : ALAMOUNT           : String
+    Storage : ALNAME                : String
+    Storage : ALAMOUNT              : String
+	
+
+[Object: Roundoff]
+	
+	Storage	: RoundoffNAME			: String
+	Storage	: CODE                  : String
+	Storage	: parent                : String
+    Storage	: DRCR                  : String
+    Storage	: RoundoffAMOUNT        : String
+
+
+
+
 
 
 
